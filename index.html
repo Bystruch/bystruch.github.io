@@ -12,7 +12,7 @@
             font-size: 20px;
         }
 
-        p {
+        .typing-effect {
             min-height: 1.2em;
         }
 
@@ -20,8 +20,8 @@
             content: "|";
         }
 
-        .zhasnuto .active::after,
-        .zhasnuto #mezitext {
+        .blink-off .blinking,
+        .blink-off .active::after {
             visibility: hidden;
         }
     </style>
@@ -29,46 +29,52 @@
 
 <body>
 
-    <p id="radek1"></p>
-    <p id="mezitext"></p>
-    <p id="radek2"></p>
+    <p class="typing-effect" id="radek1"></p>
+
+    <p class="blinking" id="mezitext" hidden>
+        Vesmír načítá dobrou náladu...
+    </p>
+
+    <p class="typing-effect" id="radek2"></p>
 
     <script>
         const text1 = "Ahoj, můj Bože, můj světe. Ať je můj den plodný!";
         const text2 = "Tohle je simulace textu psaného na psacím stroji";
-        const text3 = "Vesmír načítá dobrou náladu...";
 
         const duration = 6000;
         const blikani = 500;
 
-        const radek1 = document.getElementById("radek1");
-        const radek2 = document.getElementById("radek2");
-        const mezitext = document.getElementById("mezitext");
-
         setInterval(() => {
-            document.body.classList.toggle("zhasnuto");
+            document.body.classList.toggle("blink-off");
         }, blikani);
 
-        async function napis(element, text) {
+        async function napis(id, text) {
+            const element = document.getElementById(id);
             const znaky = Array.from(text);
+            const delay = duration / znaky.length;
+
             element.classList.add("active");
 
             for (const znak of znaky) {
                 await new Promise(resolve =>
-                    setTimeout(resolve, duration / znaky.length)
+                    setTimeout(resolve, delay)
                 );
 
                 element.textContent += znak;
             }
+
+            element.classList.remove("active");
         }
 
         async function start() {
-            await napis(radek1, text1);
-            radek1.classList.remove("active");
+            await napis("radek1", text1);
 
-            mezitext.textContent = text3;
+            document.getElementById("mezitext").hidden = false;
 
-            await napis(radek2, text2);
+            await napis("radek2", text2);
+
+            document.getElementById("radek2")
+                .classList.add("active");
         }
 
         start();
@@ -76,4 +82,3 @@
 
 </body>
 </html>
-
