@@ -21,6 +21,10 @@
             animation: blink 0.5s infinite alternate;
         }
 
+        .blinking {
+            animation: blink 0.5s infinite alternate;
+        }
+
         @keyframes blink {
             from { opacity: 1; }
             to { opacity: 0; }
@@ -31,6 +35,9 @@
 <body>
 
     <p class="typing-effect" id="radek1"></p>
+    <p class="blinking" id="mezitext" hidden>
+        Vesmír načítá dobrou náladu...
+    </p>
     <p class="typing-effect" id="radek2"></p>
 
     <script>
@@ -57,28 +64,15 @@
             element.classList.remove("active");
         }
 
-        
+        async function start() {
+            await napis("radek1", text1);
 
-            document.getElementById("rade
-async function start() {
-    await napis("radek1", text1);
+            document.getElementById("mezitext")
+                .hidden = false;
 
-    const mezitext = document.createElement("p");
+            await napis("radek2", text2);
 
-    mezitext.textContent =
-        "Vesmír načítá dobrou náladu...";
-
-    mezitext.style.animation =
-        "blink 0.5s infinite alternate";
-
-    document.getElementById("radek2").before(mezitext);
-
-    await napis("radek2", text2);
-
-    document.getElementById("radek2")
-        .classList.add("active");
-}
-k2")
+            document.getElementById("radek2")
                 .classList.add("active");
         }
 
@@ -87,10 +81,3 @@ k2")
 
 </body>
 </html>
-
-
-
-
-
-
-
