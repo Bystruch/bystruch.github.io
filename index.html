@@ -57,11 +57,28 @@
             element.classList.remove("active");
         }
 
-        async function start() {
-            await napis("radek1", text1);
-            await napis("radek2", text2);
+        
 
-            document.getElementById("radek2")
+            document.getElementById("rade
+async function start() {
+    await napis("radek1", text1);
+
+    const mezitext = document.createElement("p");
+
+    mezitext.textContent =
+        "Vesmír načítá dobrou náladu...";
+
+    mezitext.style.animation =
+        "blink 0.5s infinite alternate";
+
+    document.getElementById("radek2").before(mezitext);
+
+    await napis("radek2", text2);
+
+    document.getElementById("radek2")
+        .classList.add("active");
+}
+k2")
                 .classList.add("active");
         }
 
