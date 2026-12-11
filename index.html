@@ -1,33 +1,76 @@
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Psací stroj</title>
+
     <style>
-        @keyframes typing {
-            from { width: 0; }
-        }
-        @keyframes blink {
-            50% { border-color: transparent; }
-        }
-        .typing-effect {
+        body {
             font-family: monospace;
             font-size: 20px;
-            display: inline-block;
-            overflow: hidden;
-            white-space: nowrap;
-            border-right: 2px solid black;
-            width: 48ch;
-            animation: typing 6s steps(48), blink 0.5s step-end infinite alternate;
+        }
+
+        .typing-effect {
+            min-height: 1.2em;
+        }
+
+        .active::after {
+            content: "|";
+            animation: blink 0.5s infinite alternate;
+        }
+
+        @keyframes blink {
+            from { opacity: 1; }
+            to { opacity: 0; }
         }
     </style>
 </head>
+
 <body>
-    <p class="typing-effect"> Ahoj, můj Bože, můj světe. Ať je můj den plodný!</p><br>
-    <p class="typing-effect">Tohle je simulace textu psaného na psacím stroji</p>
+
+    <p class="typing-effect" id="radek1"></p>
+    <p class="typing-effect" id="radek2"></p>
+
+    <script>
+        const text1 = "Ahoj, můj Bože, můj světe. Ať je můj den plodný!";
+        const text2 = "Tohle je simulace textu psaného na psacím stroji";
+
+        const duration = 6000;
+
+        async function napis(id, text) {
+            const element = document.getElementById(id);
+            const znaky = Array.from(text);
+            const delay = duration / znaky.length;
+
+            element.classList.add("active");
+
+            for (const znak of znaky) {
+                await new Promise(resolve =>
+                    setTimeout(resolve, delay)
+                );
+
+                element.textContent += znak;
+            }
+
+            element.classList.remove("active");
+        }
+
+        async function start() {
+            await napis("radek1", text1);
+            await napis("radek2", text2);
+
+            document.getElementById("radek2")
+                .classList.add("active");
+        }
+
+        start();
+    </script>
+
 </body>
 </html>
+
 
 
 
