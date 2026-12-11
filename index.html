@@ -1,45 +1,100 @@
+Připravil jsem první verzi tvého osobního webu s názvem **Můj svět**. Už to není pouze experiment s psacím strojem, ale základ plnohodnotné webové stránky, kterou můžeme postupně rozšiřovat.
 
-async function start() {
-    await napis("radek1", text1);
+**Stáhnout kompletní web – osobni_web.html⁠**
 
-    const mezitext = document.createElement("p");
+HTML, CSS a JavaScript v jednom souboru, včetně českých komentářů v kódu.
 
-    mezitext.textContent =
-        "Vesmír načítá dobrou náladu...";
+Původní psací stroj zůstane zachovaný v samostatném souboru.
 
-    mezitext.style.fontSize = "24px";
-    mezitext.style.fontWeight = "bold";
+## **1. Co nový web obsahuje**
 
-    document.getElementById("radek2").before(mezitext);
+### **Můj svět.**
 
-    await mezitext.animate([
-        { transform: "translateX(-100%)",
-          opacity: 0, color: "red" },
+Úvod · O mně · Galerie · Projekty
 
-        { transform: "translateX(0)",
-          opacity: 1, color: "red" },
+OSOBNÍ WEB / DENÍK
 
-        { transform: "translateY(-15px)",
-          color: "purple" },
+# **Můj svět.**
 
-        { transform: "translateY(0)",
-          color: "blue" },
+Dobrodružství, příroda a nové obzory.
 
-        { transform: "translateY(-8px)",
-          color: "orange" },
+Ahoj, můj Bože, můj světe. Ať je můj den plodný! |
 
-        { transform: "translateY(0)",
-          color: "green" }
+Vesmír načítá dobrou náladu...
 
-    ], {
-        duration: 2500,
-        easing: "ease-in-out",
-        fill: "forwards"
-    }).finished;
+## **O mně**
 
-    await napis("radek2", text2);
+Prostor pro vlastní příběhy, zážitky a texty.
 
-    document.getElementById("radek2")
-        .classList.add("active");
-}
+## **Fotogalerie**
 
+Příroda
+
+Dobrodružství
+
+Pohled shora
+
+## **Moje projekty**
+
+Sport
+
+Drony
+
+Web
+
+© Můj světZpět nahoru ↑
+
+Schematický náhled rozložení nového webu.
+
+Zvolil jsem zatím tmavé zelenošedé pozadí s přírodním charakterem. Barvy i veškeré texty jsou samozřejmě upravitelné.
+
+## **2. Funkční prvky stránky**
+
+| Prvek              | Funkce                              |
+| ------------------ | ----------------------------------- |
+| Záhlaví            | Název webu a navigační menu         |
+| Navigace           | Plynulý přesun mezi sekcemi         |
+| Pozadí             | Možnost použít vlastní fotografii   |
+| Psací stroj        | Naše původní animace                |
+| Fotogalerie        | Automatické uspořádání fotografií   |
+| Hover efekt        | Zvětšení fotografie při najetí myší |
+| Lightbox           | Zvětšení fotografie po kliknutí     |
+| Zápatí             | Informace a návrat nahoru           |
+| Responzivní design | Přizpůsobení mobilu i notebooku     |
+
+## **3. Jak začít vkládat vlastní fotografie**
+
+Vytvoř si na notebooku složky a soubory podle tohoto vzoru:
+
+**Můj web**
+
+osobni_web.html
+
+**fotky**
+
+pozadi.jpg
+
+foto1.jpg
+
+foto2.jpg
+
+foto3.jpg
+
+Jakmile do složky `fotky` vložíš fotografie s těmito názvy, stránka je automaticky zobrazí. Soubor `pozadi.jpg` se použije jako pozadí úvodní části stránky.
+
+## **4. Další možnosti rozšíření**
+
+- Fotografická alba podle jednotlivých aktivit.
+- Automatická prezentace fotografií.
+- Přepínání světlého a tmavého režimu.
+- Vkládání vlastních videí.
+- Rozbalovací nabídky.
+- Interaktivní mapy.
+- Kontaktní stránka.
+- Samostatný blog.
+- Animace při posouvání stránky.
+- Vlastní logo a ikona webu.
+
+**Testování:** V Chromiu jsem ověřil navigaci, psací stroj, galerii, zvětšování fotografií, zastavení blikání a mobilní rozložení. Test proběhl bez chyb JavaScriptu s testovacím obrázkem vloženým přímo do stránky, protože místní souborové adresy byly v testovacím prostředí blokované.
+
+Teď si především otevři nový HTML soubor a prohlédni si jeho vzhled. Máme základ, na kterém můžeme stavět, aniž bychom museli pokaždé začínat od nuly.
