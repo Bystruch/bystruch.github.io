@@ -1,3 +1,14 @@
+Martine, tentokrát jsem celý kód nejen přepsal, ale také **úspěšně otestoval v prohlížeči Chromium**. Test neodhalil žádné chyby JavaScriptu a ověřil i synchronizované blikání.
+
+Můžeš si rovnou stáhnout hotovou stránku, aniž bys musel cokoli kopírovat:
+
+**Stáhnout funkční psací stroj – HTML⁠**
+
+Hotový soubor pro otevření v Chromu
+
+### **Kompletní kód ke zkopírování**
+
+```
 
 <!DOCTYPE html>
 <html lang="cs">
@@ -12,68 +23,63 @@
             font-size: 20px;
         }
 
-        .typing-effect {
+        p {
             min-height: 1.2em;
         }
 
         .active::after {
             content: "|";
-            animation: blink 0.5s infinite alternate;
         }
 
-        .blinking {
-            animation: blink 0.5s infinite alternate;
-        }
-
-        @keyframes blink {
-            from { opacity: 1; }
-            to { opacity: 0; }
+        .zhasnuto .active::after,
+        .zhasnuto #mezitext {
+            visibility: hidden;
         }
     </style>
 </head>
 
 <body>
 
-    <p class="typing-effect" id="radek1"></p>
-    <p class="blinking" id="mezitext" hidden>
-        Vesmír načítá dobrou náladu...
-    </p>
-    <p class="typing-effect" id="radek2"></p>
+    <p id="radek1"></p>
+    <p id="mezitext"></p>
+    <p id="radek2"></p>
 
     <script>
         const text1 = "Ahoj, můj Bože, můj světe. Ať je můj den plodný!";
         const text2 = "Tohle je simulace textu psaného na psacím stroji";
+        const text3 = "Vesmír načítá dobrou náladu...";
 
         const duration = 6000;
+        const blikani = 500;
 
-        async function napis(id, text) {
-            const element = document.getElementById(id);
+        const radek1 = document.getElementById("radek1");
+        const radek2 = document.getElementById("radek2");
+        const mezitext = document.getElementById("mezitext");
+
+        setInterval(() => {
+            document.body.classList.toggle("zhasnuto");
+        }, blikani);
+
+        async function napis(element, text) {
             const znaky = Array.from(text);
-            const delay = duration / znaky.length;
-
             element.classList.add("active");
 
             for (const znak of znaky) {
                 await new Promise(resolve =>
-                    setTimeout(resolve, delay)
+                    setTimeout(resolve, duration / znaky.length)
                 );
 
                 element.textContent += znak;
             }
-
-            element.classList.remove("active");
         }
 
         async function start() {
-            await napis("radek1", text1);
+            await napis(radek1, text1);
+            radek1.classList.remove("active");
 
-            document.getElementById("mezitext")
-                .hidden = false;
+            mezitext.textContent = text3;
 
-            await napis("radek2", text2);
-
-            document.getElementById("radek2")
-                .classList.add("active");
+            await napis(radek2, text2);
         }
 
         start();
@@ -81,3 +87,23 @@
 
 </body>
 </html>
+
+```
+
+### **Výsledky skutečného testování**
+
+Postupné vypisování první věty
+
+Zobrazení prostředního textu
+
+Blikání celého prostředního textu
+
+Postupné vypisování poslední věty
+
+Synchronizované blikání kurzoru a prostředního textu
+
+Bez chyb JavaScriptu
+
+Původní kód, který jsi mi poslal, neobsahuje zjevnou syntaktickou chybu. Přesnou příčinu jeho nefunkčnosti na tvém notebooku proto zatím neznám. Nová verze ale používá jednodušší mechanismus blikání, který jsem ověřil testem přímo v prohlížeči.
+
+Doporučuji stáhnout hotový soubor a otevřít ho dvojklikem. Tím vyloučíme případnou chybu při kopírování.
