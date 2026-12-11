@@ -1,84 +1,45 @@
 
-<!DOCTYPE html>
-<html lang="cs">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Psací stroj</title>
+async function start() {
+    await napis("radek1", text1);
 
-    <style>
-        body {
-            font-family: monospace;
-            font-size: 20px;
-        }
+    const mezitext = document.createElement("p");
 
-        .typing-effect {
-            min-height: 1.2em;
-        }
+    mezitext.textContent =
+        "Vesmír načítá dobrou náladu...";
 
-        .active::after {
-            content: "|";
-        }
+    mezitext.style.fontSize = "24px";
+    mezitext.style.fontWeight = "bold";
 
-        .blink-off .blinking,
-        .blink-off .active::after {
-            visibility: hidden;
-        }
-    </style>
-</head>
+    document.getElementById("radek2").before(mezitext);
 
-<body>
+    await mezitext.animate([
+        { transform: "translateX(-100%)",
+          opacity: 0, color: "red" },
 
-    <p class="typing-effect" id="radek1"></p>
+        { transform: "translateX(0)",
+          opacity: 1, color: "red" },
 
-    <p class="blinking" id="mezitext" hidden>
-        Vesmír načítá dobrou náladu...
-    </p>
+        { transform: "translateY(-15px)",
+          color: "purple" },
 
-    <p class="typing-effect" id="radek2"></p>
+        { transform: "translateY(0)",
+          color: "blue" },
 
-    <script>
-        const text1 = "Ahoj, můj Bože, můj světe. Ať je můj den plodný!";
-        const text2 = "Tohle je simulace textu psaného na psacím stroji";
+        { transform: "translateY(-8px)",
+          color: "orange" },
 
-        const duration = 6000;
-        const blikani = 500;
+        { transform: "translateY(0)",
+          color: "green" }
 
-        setInterval(() => {
-            document.body.classList.toggle("blink-off");
-        }, blikani);
+    ], {
+        duration: 2500,
+        easing: "ease-in-out",
+        fill: "forwards"
+    }).finished;
 
-        async function napis(id, text) {
-            const element = document.getElementById(id);
-            const znaky = Array.from(text);
-            const delay = duration / znaky.length;
+    await napis("radek2", text2);
 
-            element.classList.add("active");
+    document.getElementById("radek2")
+        .classList.add("active");
+}
 
-            for (const znak of znaky) {
-                await new Promise(resolve =>
-                    setTimeout(resolve, delay)
-                );
-
-                element.textContent += znak;
-            }
-
-            element.classList.remove("active");
-        }
-
-        async function start() {
-            await napis("radek1", text1);
-
-            document.getElementById("mezitext").hidden = false;
-
-            await napis("radek2", text2);
-
-            document.getElementById("radek2")
-                .classList.add("active");
-        }
-
-        start();
-    </script>
-
-</body>
-</html>
