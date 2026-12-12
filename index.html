@@ -1,69 +1,66 @@
+<!DOCTYPE html>  <html lang="cs">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Psací stroj</title>  
+    <style>  
+        body {  
+            font-family: monospace;  
+            font-size: 20px;  
+        }  
+        p {  
+            min-height: 1.2em;  
+        }  
+        #mezitext {  
+            margin-top: 7lh;  
+            margin-bottom: 7lh;  
+        }  
+        .aktivni::after {  
+            content: "|";  
+        }  
+        .zhasnuto .aktivni::after,  
+        .zhasnuto #mezitext {  
+            visibility: hidden;  
+        }  
+    </style>  
+</head>  
+<body>  
+    <p id="radek1"></p>  
+    <p id="mezitext"></p>  
+    <p id="radek2"></p>  
+    <script>  
+        const text1 = "Můj Bože, můj světe. Ať je můj den plodný!";  
+        const text2 = "Tohle je simulace textu psaného na psacím stroji";  
+        const text3 = "Víš odkud vítr vane, buď v klidu a funguj...";  
+        const dobaPsani = 6000;  
+        const intervalBlikani = 500;  
+        const radek1 = document.getElementById("radek1");  
+        const radek2 = document.getElementById("radek2");  
+        const mezitext = document.getElementById("mezitext");  setInterval(() => {  
+        document.body.classList.toggle("zhasnuto");  
+    }, intervalBlikani);  
 
-<!DOCTYPE html>
-<html lang="cs">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Psací stroj</title>
-    <style>
-        body {
-            font-family: monospace;
-            font-size: 20px;
-        }
-        p {
-            min-height: 1.2em;
-        }
-        #mezitext {
-            margin-top: 7lh;
-            margin-bottom: 7lh;
-        }
-        .aktivni::after {
-            content: "|";
-        }
-        .zhasnuto .aktivni::after,
-        .zhasnuto #mezitext {
-            visibility: hidden;
-        }
-    </style>
-</head>
-<body>
-    <p id="radek1"></p>
-    <p id="mezitext"></p>
-    <p id="radek2"></p>
-    <script>
-        const text1 = "Můj Bože, můj světe. Ať je můj den plodný!";
-        const text2 = "Tohle je simulace textu psaného na psacím stroji";
-        const text3 = "Víš odkud vítr vane, buď v klidu a funguj...";
-        const dobaPsani = 6000;
-        const intervalBlikani = 500;
-        const radek1 = document.getElementById("radek1");
-        const radek2 = document.getElementById("radek2");
-        const mezitext = document.getElementById("mezitext");
+    async function napis(element, text) {  
+        const znaky = Array.from(text);  
+        element.classList.add("aktivni");  
+        element.textContent = "";  
+        for (const znak of znaky) {  
+            await new Promise(resolve =>  
+                setTimeout(resolve, dobaPsani / znaky.length)  
+            );  
+            element.textContent += znak;  
+        }  
+    }  
 
-        setInterval(() => {
-            document.body.classList.toggle("zhasnuto");
-        }, intervalBlikani);
+    async function start() {  
+        await napis(radek1, text1);  
+        radek1.classList.remove("aktivni");  
+        mezitext.textContent = text3;  
+        await napis(radek2, text2);  
+    }  
 
-        async function napis(element, text) {
-            const znaky = Array.from(text);
-            element.classList.add("aktivni");
-            element.textContent = "";
-            for (const znak of znaky) {
-                await new Promise(resolve =>
-                    setTimeout(resolve, dobaPsani / znaky.length)
-                );
-                element.textContent += znak;
-            }
-        }
+    start();  
+</script>
 
-        async function start() {
-            await napis(radek1, text1);
-            radek1.classList.remove("aktivni");
-            mezitext.textContent = text3;
-            await napis(radek2, text2);
-        }
-
-        start();
-    </script>
-</body>
+</body>  
 </html>
