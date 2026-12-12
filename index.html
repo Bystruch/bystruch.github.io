@@ -1,16 +1,4 @@
 
-Martine, tentokrát jsem celý kód nejen přepsal, ale také **úspěšně otestoval v prohlížeči Chromium**. Test neodhalil žádné chyby JavaScriptu a ověřil i synchronizované blikání.
-
-Můžeš si rovnou stáhnout hotovou stránku, aniž bys musel cokoli kopírovat:
-
-**Stáhnout funkční psací stroj – HTML⁠**
-
-Hotový soubor pro otevření v Chromu
-
-### **Kompletní kód ke zkopírování**
-
-```
-
 <!DOCTYPE html>
 <html lang="cs">
 <head>
@@ -28,11 +16,11 @@ Hotový soubor pro otevření v Chromu
             min-height: 1.2em;
         }
 
-        .active::after {
+        .aktivni::after {
             content: "|";
         }
 
-        .zhasnuto .active::after,
+        .zhasnuto .aktivni::after,
         .zhasnuto #mezitext {
             visibility: hidden;
         }
@@ -50,8 +38,8 @@ Hotový soubor pro otevření v Chromu
         const text2 = "Tohle je simulace textu psaného na psacím stroji";
         const text3 = "Víš odkud vítr vane, buď v klidu a funguj...";
 
-        const duration = 6000;
-        const blikani = 500;
+        const dobaPsani = 6000;
+        const intervalBlikani = 500;
 
         const radek1 = document.getElementById("radek1");
         const radek2 = document.getElementById("radek2");
@@ -59,15 +47,16 @@ Hotový soubor pro otevření v Chromu
 
         setInterval(() => {
             document.body.classList.toggle("zhasnuto");
-        }, blikani);
+        }, intervalBlikani);
 
         async function napis(element, text) {
             const znaky = Array.from(text);
-            element.classList.add("active");
+            element.classList.add("aktivni");
+            element.textContent = "";
 
             for (const znak of znaky) {
                 await new Promise(resolve =>
-                    setTimeout(resolve, duration / znaky.length)
+                    setTimeout(resolve, dobaPsani / znaky.length)
                 );
 
                 element.textContent += znak;
@@ -76,7 +65,7 @@ Hotový soubor pro otevření v Chromu
 
         async function start() {
             await napis(radek1, text1);
-            radek1.classList.remove("active");
+            radek1.classList.remove("aktivni");
 
             mezitext.textContent = text3;
 
@@ -88,23 +77,3 @@ Hotový soubor pro otevření v Chromu
 
 </body>
 </html>
-
-```
-
-### **Výsledky skutečného testování**
-
-Postupné vypisování první věty
-
-Zobrazení prostředního textu
-
-Blikání celého prostředního textu
-
-Postupné vypisování poslední věty
-
-Synchronizované blikání kurzoru a prostředního textu
-
-Bez chyb JavaScriptu
-
-Původní kód, který jsi mi poslal, neobsahuje zjevnou syntaktickou chybu. Přesnou příčinu jeho nefunkčnosti na tvém notebooku proto zatím neznám. Nová verze ale používá jednodušší mechanismus blikání, který jsem ověřil testem přímo v prohlížeči.
-
-Doporučuji stáhnout hotový soubor a otevřít ho dvojklikem. Tím vyloučíme případnou chybu při kopírování.
