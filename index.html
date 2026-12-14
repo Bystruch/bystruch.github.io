@@ -4,34 +4,155 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Psací stroj</title>
+
     <style>
-        @keyframes typing {
-            from { width: 0; }
-        }
-        @keyframes blink {
-            50% { border-color: transparent; }
-        }
-        .typing-effect {
+        body {
             font-family: monospace;
             font-size: 20px;
-            display: inline-block;
-            overflow: hidden;
-            white-space: nowrap;
-            border-right: 2px solid black;
-            width: 14ch;
-            animation: typing 3s steps(14), blink 0.5s step-end infinite alternate;
+        }
+
+        p {
+            min-height: 1.2em;
+        }
+
+        #mezitext {
+            margin-top: 7lh;
+            margin-bottom: 7lh;
+        }
+
+        .aktivni::after {
+            content: "|";
+        }
+
+        .zhasnuto .aktivni::after,
+        .zhasnuto #mezitext {
+            visibility: hidden;
+        }
+
+        #galerie {
+            margin: 20px auto;
+            max-width: 1000px;
+            padding: 15px;
+        }
+
+        #galerie h2 {
+            text-align: center;
+        }
+
+        .galerie-mrizka {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 20px;
+        }
+
+        #galerie img,
+        #galerie video {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        #kontakt {
+            margin-top: 5lh;
+            font-size: 16px;
         }
     </style>
 </head>
+
 <body>
-    <p class="typing-effect"> Ahoj, můj Bože, můj světe. Ať je můj den plodný!</p><br>
-    <p class="typing-effect">Tohle je simulace textu psaného na psacím stroji</p>
+
+    <p id="radek1"></p>
+    <p id="mezitext"></p>
+    <p id="radek2"></p>
+
+    <section id="galerie">
+
+        <h2>Galerie</h2>
+
+        <div class="galerie-mrizka">
+
+            <img src="20221112_141921.jpg"
+                 alt="Fotografie 1">
+
+            <img src="20251021_142047.jpg"
+                 alt="Fotografie 2">
+
+            <img src="Me&amp;Bass in Řásná Querry _1_1.gif"
+                 alt="Řásná">
+
+            <video controls playsinline>
+                <source src="Film 5.mp4" type="video/mp4">
+            </video>
+
+        </div>
+
+    </section>
+
+    <div id="kontakt">
+        <h1>Kontakt:</h1>
+
+        <p>
+            Martin Šeba<br>
+
+            <a href="tel:+420702856050">
+                +420 702 856 050
+            </a><br>
+
+            <a href="mailto:southfloridaslackline@gmail.com">
+                southfloridaslackline@gmail.com
+            </a><br>
+
+            <a href="mailto:seba.martin@seznam.cz">
+                seba.martin@seznam.cz
+            </a><br>
+
+            <a href="mailto:martin.seba.cze@gmail.com">
+                martin.seba.cze@gmail.com
+            </a>
+        </p>
+    </div>
+
+    <script>
+        const text1 = "Můj Bože, můj světe. Ať je můj den plodný!";
+        const text2 = "Tohle je simulace textu psaného na psacím stroji";
+        const text3 = "Víš odkud vítr vane, buď v klidu a funguj...";
+
+        const dobaPsani = 6000;
+        const intervalBlikani = 800;
+
+        const radek1 = document.getElementById("radek1");
+        const radek2 = document.getElementById("radek2");
+        const mezitext = document.getElementById("mezitext");
+
+        setInterval(() => {
+            document.body.classList.toggle("zhasnuto");
+        }, intervalBlikani);
+
+        async function napis(element, text) {
+            const znaky = Array.from(text);
+
+            element.classList.add("aktivni");
+            element.textContent = "";
+
+            for (const znak of znaky) {
+                await new Promise(resolve =>
+                    setTimeout(resolve, dobaPsani / znaky.length)
+                );
+
+                element.textContent += znak;
+            }
+        }
+
+        async function start() {
+            await napis(radek1, text1);
+            radek1.classList.remove("aktivni");
+
+            mezitext.textContent = text3;
+
+            await napis(radek2, text2);
+        }
+
+        start();
+    </script>
+
 </body>
 </html>
-
-
-
-
-
-
-
