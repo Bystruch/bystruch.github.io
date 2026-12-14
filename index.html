@@ -1,216 +1,43 @@
-<!DOCTYPE html>
-<html lang="cs">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Psací stroj</title>
-#zahlavi {
-    position: relative;
-    width: 100%;
-    height: clamp(200px, 35vw, 350px);
-    overflow: hidden;
-    border-radius: 10px;
-}
+Martine, připravila jsem ti **celý opravený soubor&#x20;**`index.html`. Nemusíš už jednotlivé části kódu spojovat ani přepisovat názvy fotografií.
 
-#zahlavi img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transition: opacity 2s ease-in-out;
-}
+**index.html**
 
-#zahlavi img.zobrazena {
-    opacity: 1;
-}
+Kompletní zdrojový kód webové stránky
 
-@media (prefers-reduced-motion: reduce) {
-    #zahlavi img {
-        transition: none;
-    }
-}
-    <style>
-        body {
-            font-family: monospace;
-            font-size: 20px;
-        }
+Stáhnout celý skript
 
-        p {
-            min-height: 1.2em;
-        }
+### **Jak soubor nahrát na GitHub**
 
-        #mezitext {
-            margin-top: 7lh;
-            margin-bottom: 7lh;
-        }
+1. Stáhni si soubor index.html⁠.
+2. Otevři svůj [GitHub repozitář](https://github.com/Bystruch/bystruch.github.io?utm_source=chatgpt.com).
+3. Klikni na **Add file**.
+4. Vyber **Upload files**.
+5. Nahraj stažený soubor `index.html`.
+6. Klikni na **Commit changes**.
+7. Otevři [svůj web](https://bystruch.github.io/?utm_source=chatgpt.com) a stiskni **Ctrl + F5**.
 
-        .aktivni::after {
-            content: "|";
-        }
+### **Co nový skript obsahuje**
 
-        .zhasnuto .aktivni::after,
-        .zhasnuto #mezitext {
-            visibility: hidden;
-        }
+Záhlaví s automatickým střídáním fotografií
 
-        #galerie {
-            margin: 20px auto;
-            max-width: 1000px;
-            padding: 15px;
-        }
+Jemné prolínání snímků
 
-        #galerie h2 {
-            text-align: center;
-        }
+Psací stroj s oduševnělými frázemi
 
-        .galerie-mrizka {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-            gap: 20px;
-        }
+Blikající mezitext
 
-        #galerie img,
-        #galerie video {
-            width: 100%;
-            border-radius: 10px;
-        }
+Automatické načítání fotografií, GIFů a videí
 
-        #kontakt {
-            margin-top: 5lh;
-            font-size: 16px;
-        }
-    </style>
-</head>
+Plynulé vynořování galerie
 
-<body>
+Přizpůsobení obrazovce telefonu
 
-    <p id="radek1"></p>
-    <p id="mezitext"></p>
-    <p id="radek2"></p>
+Správný kontaktní e-mail
 
-    <section id="galerie">
+**Hlavní výhoda:** Pokud bude dostupné rozhraní GitHub API, nově nahrané fotografie a videa se automaticky objeví na stránce, aniž bys musel upravovat skript.
 
-        <h2>Galerie</h2>
+Střídání fotografií i záložní načítání médií jsem otestovala v Chromium se simulovanou odpovědí GitHubu. JavaScript nehlásil chyby. Skutečné načítání médií na živém webu se mi ověřit nepodařilo.
 
-        <div class="galerie-mrizka">
+Zatím máš podle snímku v repozitáři jedinou fotografii. Jakmile přidáš druhou, budou se v záhlaví střídat.
 
-            <img src="20221112_141921.jpg"
-                 alt="Fotografie 1">
-
-            <img src="20251021_142047.jpg"
-                 alt="Fotografie 2">
-
-            <img src="Me&amp;Bass in Řásná Querry _1_1.gif"
-                 alt="Řásná">
-
-            <video controls playsinline>
-                <source src="Film 5.mp4" type="video/mp4">
-            </video>
-
-        </div>
-
-    </section>
-
-    <div id="kontakt">
-        <h1>Kontakt:</h1>
-
-        <p>
-            <a href="mailto:seba.martin@seznam.cz">
-                seba.martin@seznam.cz
-            </a>
-        </p>
-    </div>
-
-    <script>
-        const text1 = "";
-        const text2 = "";
-        const text3 = "Víš odkud vítr vane, buď v klidu a funguj...";
-
-        const dobaPsani = 6000;
-        const intervalBlikani = 800;
-
-        const radek1 = document.getElementById("radek1");
-        const radek2 = document.getElementById("radek2");
-        const mezitext = document.getElementById("mezitext");
-
-        setInterval(() => {
-            document.body.classList.toggle("zhasnuto");
-        }, intervalBlikani);
-
-        async function napis(element, text) {
-            if (!text) return;
-
-            const znaky = Array.from(text);
-
-            element.classList.add("aktivni");
-            element.textContent = "";
-
-            for (const znak of znaky) {
-                await new Promise(resolve =>
-                    setTimeout(resolve, dobaPsani / znaky.length)
-                );
-
-                element.textContent += znak;
-            }
-        }
-
-        async function start() {
-            await napis(radek1, text1);
-            radek1.classList.remove("aktivni");
-
-            mezitext.textContent = text3;
-
-            await napis(radek2, text2);
-        }
-
-        start();
-    </script>
-
-<script>
-    if (
-        "IntersectionObserver" in window &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-        const prvky = document.querySelectorAll(
-            "h1, h2, img, video, #kontakt"
-        );
-
-        const pozorovatel = new IntersectionObserver(
-            (zaznamy) => {
-                zaznamy.forEach(zaznam => {
-                    if (zaznam.isIntersecting) {
-
-                        zaznam.target.animate(
-                            [
-                                {
-                                    opacity: 0,
-                                    transform: "translateY(12px)"
-                                },
-                                {
-                                    opacity: 1,
-                                    transform: "translateY(0)"
-                                }
-                            ],
-                            {
-                                duration: 1000,
-                                easing: "ease-out"
-                            }
-                        );
-
-                        pozorovatel.unobserve(zaznam.target);
-                    }
-                });
-            },
-            { threshold: 0.1 }
-        );
-
-        prvky.forEach(prvek => {
-            pozorovatel.observe(prvek);
-        });
-    }
-</script>
-
-</body>
-</html>
+**Starý kód už neupravuj. Stačí nahradit celý soubor.**
