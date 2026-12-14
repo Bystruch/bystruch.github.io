@@ -142,5 +142,49 @@
         start();
     </script>
 
+<script>
+    if (
+        "IntersectionObserver" in window &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+        const prvky = document.querySelectorAll(
+            "h1, h2, img, video, #kontakt"
+        );
+
+        const pozorovatel = new IntersectionObserver(
+            (zaznamy) => {
+                zaznamy.forEach(zaznam => {
+                    if (zaznam.isIntersecting) {
+
+                        zaznam.target.animate(
+                            [
+                                {
+                                    opacity: 0,
+                                    transform: "translateY(12px)"
+                                },
+                                {
+                                    opacity: 1,
+                                    transform: "translateY(0)"
+                                }
+                            ],
+                            {
+                                duration: 1000,
+                                easing: "ease-out"
+                            }
+                        );
+
+                        pozorovatel.unobserve(zaznam.target);
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        );
+
+        prvky.forEach(prvek => {
+            pozorovatel.observe(prvek);
+        });
+    }
+</script>
+
 </body>
 </html>
