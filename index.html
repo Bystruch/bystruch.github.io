@@ -6,7 +6,16 @@
     <title>Psací stroj</title>
     #zahlavi img {
     object-position: center bottom !important;
-}<style>
+}<style>#zahlavi img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+}
         body {
             font-family: monospace;
             font-size: 20px;
