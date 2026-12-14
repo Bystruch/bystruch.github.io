@@ -98,6 +98,8 @@
     </div>
 
     <script>
+        const text1 = "";
+        const text2 = "";
         const text3 = "Víš odkud vítr vane, buď v klidu a funguj...";
 
         const dobaPsani = 6000;
@@ -112,6 +114,8 @@
         }, intervalBlikani);
 
         async function napis(element, text) {
+            if (!text) return;
+
             const znaky = Array.from(text);
 
             element.classList.add("aktivni");
