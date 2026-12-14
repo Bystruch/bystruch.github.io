@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Psací stroj</title>
+    <title>Bystruch</title>
 
     <style>
         body {
@@ -67,26 +67,11 @@
     <p id="radek2"></p>
 
     <section id="galerie">
-
         <h2>Galerie</h2>
 
-        <div class="galerie-mrizka">
-
-            <img src="20221112_141921.jpg"
-                 alt="Fotografie 1">
-
-            <img src="20251021_142047.jpg"
-                 alt="Fotografie 2">
-
-            <img src="Me&amp;Bass in Řásná Querry _1_1.gif"
-                 alt="Řásná">
-
-            <video controls playsinline>
-                <source src="Film 5.mp4" type="video/mp4">
-            </video>
-
+        <div id="automaticka-galerie" class="galerie-mrizka">
+            Načítám galerii...
         </div>
-
     </section>
 
     <div id="kontakt">
@@ -154,6 +139,71 @@
         }
 
         start();
+
+        async function nactiGalerii() {
+
+            const galerie = document.getElementById("automaticka-galerie");
+
+            const api = "https://api.github.com/repos/Bystruch/bystruch.github.io/contents/?ref=main";
+
+            try {
+
+                const odpoved = await fetch(api);
+
+                if (!odpoved.ok) {
+                    throw new Error("Galerii nelze načíst.");
+                }
+
+                const soubory = await odpoved.json();
+
+                galerie.textContent = "";
+
+                for (const soubor of soubory) {
+
+                    if (soubor.type !== "file") {
+                        continue;
+                    }
+
+                    const nazev = soubor.name.toLowerCase();
+                    const cesta = encodeURIComponent(soubor.name);
+
+                    if (/\.(jpg|jpeg|png|gif|webp|bmp|avif)$/i.test(nazev)) {
+
+                        const obrazek = document.createElement("img");
+
+                        obrazek.src = cesta;
+                        obrazek.alt = soubor.name;
+                        obrazek.loading = "lazy";
+
+                        galerie.appendChild(obrazek);
+
+                    } else if (/\.(mp4|webm|ogg)$/i.test(nazev)) {
+
+                        const video = document.createElement("video");
+
+                        video.src = cesta;
+                        video.controls = true;
+                        video.playsInline = true;
+                        video.preload = "metadata";
+
+                        galerie.appendChild(video);
+                    }
+                }
+
+                if (!galerie.children.length) {
+                    galerie.textContent = "Galerie je zatím prázdná.";
+                }
+
+            } catch (chyba) {
+
+                galerie.textContent = "Galerii se nepodařilo načíst.";
+
+                console.error(chyba);
+            }
+        }
+
+        nactiGalerii();
+
     </script>
 
 </body>
