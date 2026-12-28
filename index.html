@@ -1,221 +1,188 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Psací stroj</title>
-    <style>
-        body {
-            font-family: monospace;
-            font-size: 20px;
-            margin: 15px;
-        }
-
-        #zahlavi {
-            position: relative;
-            height: clamp(200px, 35vw, 350px);
-            overflow: hidden;
-            border-radius: 10px;
-            background: #222;
-        }
-
-        #zahlavi img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center bottom;
-            opacity: 0;
-            transition: opacity 2s ease-in-out;
-        }
-
-        #zahlavi img.zobrazena {
-            opacity: 1;
-        }
-
-        #psaci-stroj {
-            text-align: center;
-            padding: 20px 0;
-        }
-
-        #psaci-stroj p {
-            min-height: 1.4em;
-        }
-
-        #mezitext {
-            margin: 3em 0;
-            animation: blikani 1.6s step-end infinite;
-        }
-
-        .aktivni::after {
-            content: "|";
-            animation: blikani 1.6s step-end infinite;
-        }
-
-        @keyframes blikani {
-            50% { visibility: hidden; }
-        }
-
-        #galerie {
-            max-width: 1000px;
-            margin: 20px auto;
-        }
-
-        #galerie h2 {
-            text-align: center;
-        }
-
-        .galerie-mrizka {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-            gap: 20px;
-        }
-
-        #galerie img,
-        #galerie video {
-            width: 100%;
-            border-radius: 10px;
-        }
-
-        #kontakt {
-            margin-top: 5em;
-            font-size: 16px;
-            overflow-wrap: anywhere;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            #zahlavi img { transition: none; }
-            #mezitext, .aktivni::after { animation: none; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Můj web</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      max-width: 1200px;
+      margin: 15px auto;
+      padding: 0 15px;
+      font: 20px/1.6 monospace;
+      color: #171717;
+      background: #fff;
+    }
+    #zahlavi {
+      position: relative;
+      height: clamp(200px, 35vw, 350px);
+      overflow: hidden;
+      border-radius: 10px;
+      background: #222;
+      color: white;
+      display: grid;
+      place-items: center;
+    }
+    #zahlavi img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+    #zahlavi img.zobrazena { opacity: 1; }
+    #zahlavi.ma-fotky .nahradni-zahlavi { display: none; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      column-gap: clamp(5px, 1.4vw, 14px);
+      row-gap: 4px;
+      padding: 16px 0 24px;
+      border-bottom: 1px solid #ddd;
+      font: clamp(16px, 3.8vw, 24px)/1.5 system-ui, sans-serif;
+    }
+    nav a {
+      color: inherit;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    nav a:hover { color: #888; }
+    nav a[aria-current="page"] { font-weight: 700; }
+    nav a:focus-visible { outline: 2px solid #555; outline-offset: 3px; }
+    nav .oddelovac { color: #222; }
+    main section { padding: 18px 0 25px; }
+    [hidden] { display: none !important; }
+    main h1 { text-align: center; }
+    #uvod h1 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    #psaci-stroj { text-align: center; padding: 18px 0; }
+    #psaci-stroj p { min-height: 1.4em; font-weight: 700; }
+    .galerie {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 14px;
+    }
+    .galerie img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #zahlavi img { transition: none; }
+    }
+  </style>
 </head>
 <body>
-    <header id="zahlavi">
-        <img src="IMG_0730.JPG" alt="Úvodní fotografie" class="zobrazena">
-    </header>
+  <header id="zahlavi">
+    <!-- Sem vlož původní obrázky ze slideshow včetně jejich cest.
+         Například: <img src="CESTA_K_OBRAZKU" alt="Popis fotografie"> -->
+    <div class="nahradni-zahlavi">Můj web</div>
+  </header>
 
-    <section id="psaci-stroj">
-        <p id="radek1"></p>
-        <p id="mezitext"></p>
-        <p id="radek2"></p>
+  <nav aria-label="Hlavní navigace">
+    <a href="#uvod">Úvod</a>
+    <span class="oddelovac" aria-hidden="true">·</span>
+    <a href="#drony">Drony</a>
+    <span class="oddelovac" aria-hidden="true">·</span>
+    <a href="#sport">Sport</a>
+    <span class="oddelovac" aria-hidden="true">·</span>
+    <a href="#galerie">Galerie</a>
+  </nav>
+
+  <main>
+    <section id="uvod">
+      <h1>Úvod</h1>
+      <div id="psaci-stroj">
+        <!-- Nahraď následující text svým původním textem.
+             Psací stroj se spustí automaticky. -->
+        <p>Vítej na mém webu.</p>
+      </div>
+      <!-- Sem přesuň další původní obsah úvodní stránky. -->
+    </section>
+
+    <section id="drony">
+      <h1>Drony</h1>
+      <!-- Sem vlož svůj obsah o dronech, fotografie a videa. -->
+    </section>
+
+    <section id="sport">
+      <h1>Sport</h1>
+      <!-- Sem vlož svůj obsah o kajaku, freedivingu, lezení a dalších sportech. -->
     </section>
 
     <section id="galerie">
-        <h2>Galerie</h2>
-        <div class="galerie-mrizka" id="media"></div>
+      <h1>Galerie</h1>
+      <div class="galerie">
+        <!-- Sem vlož původní fotografie, například:
+             <img src="CESTA_K_FOTOGRAFII" alt="Popis fotografie" loading="lazy"> -->
+      </div>
     </section>
+  </main>
 
-    <div id="kontakt">
-        <h1>Kontakt:</h1>
-        <a href="mailto:southfloridaslackline@gmail.com">southfloridaslackline@gmail.com</a>
-    </div>
+  <script>
+    // Navigace: zobrazí vybranou sekci podle adresy za znakem #.
+    const sekce = [...document.querySelectorAll("main > section")];
+    const odkazy = [...document.querySelectorAll("nav a")];
 
-    <script>
-        const omezenyPohyb = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const text1 = "Ne všechno, co ztratíme, nám chybí. Ne všechno, co najdeme, potřebujeme.";
-        const text2 = "Svoboda začíná tam, kde přestáváme žít podle očekávání druhých.";
-        const text3 = "Víš odkud vítr vane, buď v klidu a funguj...";
-
-        async function napis(id, text) {
-            const prvek = document.getElementById(id);
-            if (omezenyPohyb) {
-                prvek.textContent = text;
-                return;
-            }
-            prvek.classList.add("aktivni");
-            for (const znak of text) {
-                prvek.textContent += znak;
-                await new Promise(resolve => setTimeout(resolve, 6000 / text.length));
-            }
-            prvek.classList.remove("aktivni");
+    function zobrazSekci() {
+      const pozadovana = location.hash.slice(1);
+      const aktivni = sekce.some(s => s.id === pozadovana)
+        ? pozadovana : "uvod";
+      sekce.forEach(s => { s.hidden = s.id !== aktivni; });
+      odkazy.forEach(a => {
+        if (a.hash === "#" + aktivni) {
+          a.setAttribute("aria-current", "page");
+        } else {
+          a.removeAttribute("aria-current");
         }
+      });
+    }
+    window.addEventListener("hashchange", zobrazSekci);
+    zobrazSekci();
 
-        async function psaciStroj() {
-            await napis("radek1", text1);
-            document.getElementById("mezitext").textContent = text3;
-            await napis("radek2", text2);
+    // Slideshow: funguje po doplnění vlastních obrázků do záhlaví.
+    const obrazky = [...document.querySelectorAll("#zahlavi img")];
+    let cislo = 0;
+    if (obrazky.length) {
+      document.querySelector("#zahlavi").classList.add("ma-fotky");
+      obrazky.forEach((img, i) => img.classList.toggle("zobrazena", i === 0));
+      if (obrazky.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setInterval(() => {
+          obrazky[cislo].classList.remove("zobrazena");
+          cislo = (cislo + 1) % obrazky.length;
+          obrazky[cislo].classList.add("zobrazena");
+        }, 6000);
+      }
+    }
+
+    // Psací stroj v úvodu.
+    const odstavec = document.querySelector("#psaci-stroj p");
+    if (odstavec && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const zprava = Array.from(odstavec.textContent);
+      let znak = 0;
+      odstavec.textContent = "";
+      function pis() {
+        if (znak < zprava.length) {
+          odstavec.textContent += zprava[znak++];
+          setTimeout(pis, 70);
         }
-        psaciStroj();
-
-        function zobrazMedia(soubory) {
-            const zahlavi = document.getElementById("zahlavi");
-            const galerie = document.getElementById("media");
-            const fotky = soubory.filter(n => /\.(jpe?g|png|webp|avif)$/i.test(n));
-            galerie.replaceChildren();
-
-            if (fotky.length) {
-                zahlavi.replaceChildren();
-                fotky.forEach((nazev, i) => {
-                    const img = document.createElement("img");
-                    img.src = encodeURIComponent(nazev);
-                    img.alt = "Fotografie " + (i + 1);
-                    if (i === 0) img.classList.add("zobrazena");
-                    zahlavi.append(img);
-                });
-            }
-
-            soubory.forEach(nazev => {
-                let prvek;
-                if (/\.(jpe?g|png|webp|avif|gif)$/i.test(nazev)) {
-                    prvek = document.createElement("img");
-                    prvek.alt = nazev;
-                    prvek.loading = "lazy";
-                } else if (/\.(mp4|webm)$/i.test(nazev)) {
-                    prvek = document.createElement("video");
-                    prvek.controls = true;
-                    prvek.playsInline = true;
-                    prvek.preload = "metadata";
-                } else {
-                    return;
-                }
-                prvek.src = encodeURIComponent(nazev);
-                galerie.append(prvek);
-            });
-
-            const snimky = zahlavi.querySelectorAll("img");
-            let aktualni = 0;
-            if (snimky.length > 1 && !omezenyPohyb) {
-                setInterval(() => {
-                    snimky[aktualni].classList.remove("zobrazena");
-                    aktualni = (aktualni + 1) % snimky.length;
-                    snimky[aktualni].classList.add("zobrazena");
-                }, 6000);
-            }
-
-            if (!omezenyPohyb && "IntersectionObserver" in window && "animate" in Element.prototype) {
-                const pozorovatel = new IntersectionObserver(zaznamy => {
-                    zaznamy.forEach(z => {
-                        if (z.isIntersecting) {
-                            z.target.animate([
-                                { opacity: 0, transform: "translateY(12px)" },
-                                { opacity: 1, transform: "translateY(0)" }
-                            ], { duration: 1000, easing: "ease-out" });
-                            pozorovatel.unobserve(z.target);
-                        }
-                    });
-                }, { threshold: 0.1 });
-                document.querySelectorAll("#galerie h2, #media img, #media video, #kontakt")
-                    .forEach(prvek => pozorovatel.observe(prvek));
-            }
-        }
-
-        async function nactiSoubory() {
-            const zaloha = ["IMG_0730.JPG", "Me&Bass in Řásná Querry _1.mp4"];
-            let soubory = zaloha;
-            try {
-                const odpoved = await fetch("https://api.github.com/repos/Bystruch/bystruch.github.io/contents/?ref=main");
-                if (!odpoved.ok) throw new Error("GitHub API není dostupné");
-                const data = await odpoved.json();
-                if (!Array.isArray(data)) throw new Error("Neplatný seznam souborů");
-                const nalezene = data.filter(s => s.type === "file" && /\.(jpe?g|png|webp|avif|gif|mp4|webm)$/i.test(s.name)).map(s => s.name);
-                if (nalezene.length) soubory = nalezene;
-            } catch (chyba) {
-                console.warn("Používám záložní seznam médií.", chyba);
-            }
-            zobrazMedia(soubory);
-        }
-        nactiSoubory();
-    </script>
+      }
+      pis();
+    }
+  </script>
 </body>
 </html>
