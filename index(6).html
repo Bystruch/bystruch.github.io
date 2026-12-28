@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psací stroj</title>
+    <style>
+        body {
+            font-family: monospace;
+            font-size: 20px;
+            margin: 15px;
+        }
+
+        #zahlavi {
+            max-width: 1875px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #222;
+        }
+
+        #zahlavi img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        #psaci-stroj {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        #psaci-stroj p {
+            min-height: 1.4em;
+        }
+
+        #radek2:empty { display: none; }
+
+        #mezitext {
+            margin: 3em 0;
+            animation: blikani 1.6s step-end infinite;
+        }
+
+        .aktivni::after {
+            content: "|";
+            animation: blikani 1.6s step-end infinite;
+        }
+
+        @keyframes blikani {
+            50% { visibility: hidden; }
+        }
+
+        #galerie {
+            max-width: 1320px;
+            margin: 20px auto;
+        }
+
+        #galerie h2 {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        /* Mozaika: výška každé dlaždice odpovídá původnímu formátu snímku. */
+        .galerie-mrizka {
+            --mezera: 14px;
+            column-count: 3;
+            column-gap: var(--mezera);
+        }
+
+        .galerie-dlazdice {
+            display: inline-block;
+            vertical-align: top;
+            width: 100%;
+            margin: 0 0 var(--mezera);
+            break-inside: avoid;
+            page-break-inside: avoid;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .galerie-dlazdice img,
+        .galerie-dlazdice video {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .galerie-dlazdice img {
+            aspect-ratio: auto 4 / 3;
+        }
+
+        .galerie-dlazdice video {
+            aspect-ratio: auto 16 / 9;
+            background: #161616;
+        }
+
+        .galerie-dlazdice a {
+            display: block;
+            cursor: zoom-in;
+        }
+
+        .galerie-dlazdice a:focus-visible {
+            outline: 3px solid #477f70;
+            outline-offset: -3px;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 860px) {
+            .galerie-mrizka { column-count: 2; --mezera: 12px; }
+        }
+
+        @media (max-width: 480px) {
+            .galerie-mrizka { column-count: 1; --mezera: 10px; }
+        }
+
+        /* Zvětšení fotografie bez opuštění stránky. */
+        #nahled-fotky {
+            box-sizing: border-box;
+            max-width: calc(100vw - 24px);
+            max-height: calc(100dvh - 24px);
+            padding: 45px 10px 10px;
+            border: 0;
+            border-radius: 12px;
+            background: #181818;
+            color: white;
+        }
+
+        #nahled-fotky::backdrop {
+            background: rgba(0, 0, 0, .85);
+        }
+
+        #nahled-fotky img {
+            display: block;
+            max-width: 100%;
+            max-height: calc(100dvh - 85px);
+            width: auto;
+            height: auto;
+            margin: auto;
+            object-fit: contain;
+        }
+
+        #nahled-fotky button {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            width: 32px;
+            height: 32px;
+            border: 0;
+            border-radius: 50%;
+            background: #444;
+            color: white;
+            font: 24px/1 monospace;
+            cursor: pointer;
+        }
+
+        #kontakt {
+            margin-top: 5em;
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #mezitext, .aktivni::after { animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stálé záhlaví: vlastní panoramatická koláž, bez ořezu a bez slideshow. -->
+    <header id="zahlavi">
+        <img src="zahlavi.png"
+             alt="Běh na Oslednici, freediving, jízda na divoké vodě a skalní lezení"
+             width="1875" height="839" fetchpriority="high">
+    </header>
+
+    <section id="psaci-stroj">
+        <p id="radek1"></p>
+        <p id="mezitext"></p>
+        <p id="radek2"></p>
+    </section>
+
+    <section id="galerie">
+        <h2>Galerie</h2>
+        <div class="galerie-mrizka" id="media"></div>
+    </section>
+
+    <div id="kontakt">
+        <h1>Kontakt:</h1>
+        <a href="mailto:southfloridaslackline@gmail.com">southfloridaslackline@gmail.com</a>
+    </div>
+
+    <dialog id="nahled-fotky" aria-label="Zvětšená fotografie">
+        <button type="button" aria-label="Zavřít fotografii">×</button>
+        <img id="zvetsena-fotka" alt="">
+    </dialog>
+
+    <script>
+        const omezenyPohyb = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const text1 = "Víš odkud vítr vane, buď v klidu a funguj...";
+
+        const text3 = "Myšlenky tvoří realitu";
+
+        async function napis(id, text) {
+            const prvek = document.getElementById(id);
+            if (omezenyPohyb) {
+                prvek.textContent = text;
+                return;
+            }
+            prvek.classList.add("aktivni");
+            for (const znak of text) {
+                prvek.textContent += znak;
+                await new Promise(resolve => setTimeout(resolve, 6000 / text.length));
+            }
+            prvek.classList.remove("aktivni");
+        }
+
+        async function psaciStroj() {
+            await napis("radek1", text1);
+            document.getElementById("mezitext").textContent = text3;
+        }
+        psaciStroj();
+
+        function jeMedialniSoubor(nazev) {
+            return /\.(jpe?g|png|webp|avif|gif|mp4|webm)$/i.test(nazev)
+                && nazev.toLowerCase() !== "zahlavi.png";
+        }
+
+        const nahled = document.getElementById("nahled-fotky");
+        const zvetsenaFotka = document.getElementById("zvetsena-fotka");
+        nahled.querySelector("button").addEventListener("click", () => nahled.close());
+        nahled.addEventListener("click", e => {
+            if (e.target === nahled) nahled.close();
+        });
+        nahled.addEventListener("close", () => {
+            zvetsenaFotka.removeAttribute("src");
+        });
+
+        function zobrazMedia(soubory) {
+            const galerie = document.getElementById("media");
+            galerie.replaceChildren();
+
+            // Zachování všech existujících fotografií a videí bez vytváření kopií.
+            [...new Set(soubory)].filter(jeMedialniSoubor).forEach(nazev => {
+                const dlazdice = document.createElement("figure");
+                dlazdice.className = "galerie-dlazdice";
+                let prvek;
+                const cesta = encodeURIComponent(nazev);
+
+                if (/\.(jpe?g|png|webp|avif|gif)$/i.test(nazev)) {
+                    prvek = document.createElement("img");
+                    prvek.alt = nazev;
+                    prvek.loading = "lazy";
+                    prvek.decoding = "async";
+
+                    // Odkaz funguje i v prohlížečích bez podpory dialogu.
+                    const odkaz = document.createElement("a");
+                    odkaz.href = cesta;
+                    odkaz.target = "_blank";
+                    odkaz.rel = "noopener";
+                    odkaz.setAttribute("aria-label", "Zvětšit fotografii: " + nazev);
+                    odkaz.addEventListener("click", e => {
+                        if (typeof nahled.showModal !== "function") return;
+                        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                        e.preventDefault();
+                        zvetsenaFotka.src = cesta;
+                        zvetsenaFotka.alt = nazev;
+                        nahled.showModal();
+                    });
+                    odkaz.append(prvek);
+                    dlazdice.append(odkaz);
+                } else if (/\.(mp4|webm)$/i.test(nazev)) {
+                    prvek = document.createElement("video");
+                    prvek.controls = true;
+                    prvek.playsInline = true;
+                    prvek.preload = "metadata";
+                    prvek.setAttribute("aria-label", "Video: " + nazev);
+                    // Pouze jedno video hraje v galerii současně.
+                    prvek.addEventListener("play", () => {
+                        galerie.querySelectorAll("video").forEach(video => {
+                            if (video !== prvek) video.pause();
+                        });
+                    });
+                    dlazdice.append(prvek);
+                } else {
+                    return;
+                }
+
+                prvek.addEventListener("error", () => dlazdice.remove());
+                galerie.append(dlazdice);
+                prvek.src = cesta;
+            });
+
+            if (!omezenyPohyb && "IntersectionObserver" in window && "animate" in Element.prototype) {
+                const pozorovatel = new IntersectionObserver(zaznamy => {
+                    zaznamy.forEach(z => {
+                        if (z.isIntersecting) {
+                            z.target.animate([
+                                { opacity: 0, transform: "translateY(12px)" },
+                                { opacity: 1, transform: "translateY(0)" }
+                            ], { duration: 1000, easing: "ease-out" });
+                            pozorovatel.unobserve(z.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+                document.querySelectorAll("#galerie h2, #media .galerie-dlazdice, #kontakt")
+                    .forEach(prvek => pozorovatel.observe(prvek));
+            }
+        }
+
+        async function nactiSoubory() {
+            const zaloha = ["IMG_0730.JPG", "Me&Bass in Řásná Querry _1.mp4"];
+            let soubory = zaloha;
+            try {
+                const odpoved = await fetch("https://api.github.com/repos/Bystruch/bystruch.github.io/contents/?ref=main");
+                if (!odpoved.ok) throw new Error("GitHub API není dostupné");
+                const data = await odpoved.json();
+                if (!Array.isArray(data)) throw new Error("Neplatný seznam souborů");
+                soubory = data.filter(s => s.type === "file" && jeMedialniSoubor(s.name)).map(s => s.name);
+            } catch (chyba) {
+                console.warn("Používám záložní seznam médií.", chyba);
+            }
+            zobrazMedia(soubory);
+        }
+        nactiSoubory();
+    </script>
+</body>
+</html>
